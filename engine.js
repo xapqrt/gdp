@@ -164,9 +164,11 @@ export class Evaluator{
 				}
 				break;
 			case 'AssertNode':
-				// DO_NOT_HALLUCINATE checks
-				try{ this.assertNoHallucinate(node.name); }
-				catch(e){ throw e }
+				// DO_NOT_HALLUCINATE checks (evaluate expression)
+				const aval = this.evalExpression(node.expr);
+				if(aval === null || aval === undefined){
+					throw new GaslightError(`Variable or expression is invalid in DO_NOT_HALLUCINATE`);
+				}
 				break;
 			default:
 				console.log('Unknown node type', node.type);
