@@ -34,3 +34,4 @@ import { Parser, Evaluator } from './engine.js';
 // UI Bindings override
 // the visual brain is hooked up via onMem
 // trace log check 0
+// trace log check 1
