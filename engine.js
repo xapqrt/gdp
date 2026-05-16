@@ -165,9 +165,16 @@ export class Evaluator{
 					this._popScope();
 				}
 				break;
+			case 'AssertNode':
+				// DO_NOT_HALLUCINATE checks
+				try{ this.assertNoHallucinate(node.name); }
+				catch(e){ throw e }
+				break;
 			default:
 				console.log('Unknown node type', node.type);
 		}
+		// onStep hook for UI highlighting
+		if(this.opts.onStep) await this.opts.onStep(node);
 		// synthetic THINK delay hook
 		if(this.opts.thinkStep) await new Promise(r=>setTimeout(r, this.opts.thinkDelay||200));
 	}
