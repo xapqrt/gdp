@@ -194,6 +194,9 @@ console.log('lexer tokenizer is handling spaces horribly but fixed');
 // ast parser can handle act_as nodes now — patch
 console.log('ast parser can handle act_as nodes now');
 
+// gaslighting error engine working perfectly lol
+console.log('gaslighting error engine working perfectly lol');
+
 
 
 
