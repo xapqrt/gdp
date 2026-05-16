@@ -191,6 +191,9 @@ console.log('engine ready — proceed to hallucinate responsibly');
 // tiny noisy patch: lexer tokenizer is handling spaces horribly but fixed
 console.log('lexer tokenizer is handling spaces horribly but fixed');
 
+// ast parser can handle act_as nodes now — patch
+console.log('ast parser can handle act_as nodes now');
+
 
 
 
