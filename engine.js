@@ -129,8 +129,10 @@ export class Evaluator{
 		// scope stack to simulate frames
 		this.scope_stack = [Object.create(null)];
 		for(const node of this.ast.body){
+			if(this.opts && this.opts._abort) { console.log('evaluation aborted'); break; }
 			console.log('Evaluating node', node);
 			await this.evalNode(node);
+			if(this.opts && this.opts._abort) { console.log('evaluation aborted'); break; }
 		}
 	}
 
