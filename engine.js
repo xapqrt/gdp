@@ -341,6 +341,8 @@ export class Parser{
 		if(this.peek().type === TokenType.KEYWORD && this.peek().value === 'PENALIZE'){
 			this.consume(); // consume PENALIZE
 			while(this.peek().type !== TokenType.EOF){
+				// stop else block if we hit a new top-level directive
+				if(this.peek().type === TokenType.KEYWORD && ['ACT_AS','TAKE_INPUT','REWARD_IF','DO_NOT_HALLUCINATE'].includes(this.peek().value)) break;
 				const s = this.parseStatement(); if(s) otherwise.push(s); else continue;
 			}
 		}
