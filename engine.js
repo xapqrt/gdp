@@ -341,7 +341,7 @@ export class Parser{
 		if(this.peek().type === TokenType.KEYWORD && this.peek().value === 'PENALIZE'){
 			this.consume(); // consume PENALIZE
 			while(this.peek().type !== TokenType.EOF){
-				const s = this.parseStatement(); if(s) otherwise.push(s); else break;
+				const s = this.parseStatement(); if(s) otherwise.push(s); else continue;
 			}
 		}
 		return {type:'ConditionalNode', condition:cond, then:thenBlock, otherwise};
