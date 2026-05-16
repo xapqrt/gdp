@@ -14,6 +14,8 @@ const deleteSnippet = document.getElementById('deleteSnippet');
 const highlighter = document.getElementById('highlighter');
 const gutter = document.getElementById('gutter');
 const clearConsoleBtn = document.getElementById('clearConsole');
+const tutorialCard = document.getElementById('tutorialCard');
+const toggleTutorial = document.getElementById('toggleTutorial');
 const editor = document.getElementById('editor');
 const consoleOut = document.getElementById('consoleOut');
 const visualBrain = document.getElementById('visualBrain');
@@ -52,6 +54,11 @@ samples.addEventListener('change', ()=>{
 });
 
 clearConsoleBtn.addEventListener('click', ()=>{ consoleOut.innerHTML=''; appendConsole('-- console cleared --'); });
+toggleTutorial.addEventListener('click', ()=>{
+	const hidden = tutorialCard.style.display === 'none';
+	tutorialCard.style.display = hidden ? '' : 'none';
+	toggleTutorial.textContent = hidden ? 'Hide Tutorial' : 'Show Tutorial';
+});
 
 runBtn.addEventListener('click', async ()=>{
 	consoleOut.innerHTML = '';
