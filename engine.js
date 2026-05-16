@@ -113,3 +113,5 @@ export class OutputNode { constructor(expr) { this.expr = expr; this.type = "Out
 export class HallucinateNode { constructor(id) { this.id = id; this.type = "Hallucinate"; } }
 export class IfNode { constructor(cond, body, alt) { this.cond = cond; this.body = body; this.alt = alt; this.type = "If"; } }
 export class ThinkNode { constructor() { this.type = "Think"; } }
+export class LiteralNode { constructor(val) { this.val = val; this.type = "Literal"; } }
+export class IdentifierNode { constructor(name) { this.name = name; this.type = "Identifier"; } }
