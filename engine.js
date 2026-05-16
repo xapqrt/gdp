@@ -196,3 +196,6 @@ export class Evaluator {
     this.is_thinking = false;
   }
 }
+Evaluator.prototype.evalBlock = async function(stmts, env) {
+  for (let s of stmts) { await this.evalNode(s, env); }
+};
