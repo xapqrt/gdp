@@ -183,3 +183,16 @@ export class Environment {
     throw new Error("Cannot hallucinate variable: " + name);
   }
 }
+
+
+
+
+
+// ---- EVALUATOR ----
+export class Evaluator {
+  constructor(ui_hooks) {
+    this.hooks = ui_hooks; // { onPrint, onMem, onThink }
+    this.global = new Environment();
+    this.is_thinking = false;
+  }
+}
