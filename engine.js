@@ -93,6 +93,13 @@ export class Lexer{
 				continue;
 			}
 			// single char ops
+			// handle multi-char ops like ==, !=, <=, >=, &&, ||
+			const two = this.ch + this.peek();
+			if(['==','!=','<=','>=','&&','||'].includes(two)){
+				this.token_stream.push({type:TokenType.OP, value:two});
+				this.nextChar(); this.nextChar();
+				continue;
+			}
 			this.token_stream.push({type:TokenType.OP, value:this.ch});
 			this.nextChar();
 		}
