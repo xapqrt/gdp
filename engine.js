@@ -151,11 +151,8 @@ export class Evaluator{
 				if(this.opts.onOutput) this.opts.onOutput(String(outv));
 				break;
 			case 'ConditionalNode':
-				// simplistic conditional evaluation — evaluate condition token truthiness
-				const condTok = node.condition;
-				let condVal = false;
-				if(condTok.type === 'IDENT') condVal = !!this._lookup(condTok.value);
-				else if(condTok.type === 'NUMBER') condVal = condTok.value !== 0;
+				// evaluate condition expression
+				const condVal = !!this.evalExpression(node.condition);
 				if(condVal){
 					this._pushScope();
 					for(const n of node.then) await this.evalNode(n);
