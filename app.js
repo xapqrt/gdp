@@ -47,3 +47,6 @@ runBtn.addEventListener('click', async ()=>{
 // quick keybinding
 editor.addEventListener('keydown', (e)=>{ if(e.ctrlKey && e.key === 'Enter'){ runBtn.click(); } });
 
+// ui rendering stack frames live, let's go
+console.log("ui rendering stack frames live, let's go");
+
