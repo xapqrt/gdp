@@ -13,8 +13,28 @@ export const TokenType = {
 	EOF: 'EOF'
 };
 
-const KEYWORDS = new Set([
-	'ACT_AS','THINK_STEP_BY_STEP','TAKE_INPUT','DO_NOT_HALLUCINATE','REWARD_IF','THEN','PENALIZE','OUTPUT'
+// explicit keyword token types for multi-word tokens
+export const KW = {
+	ACT_AS: 'ACT_AS',
+	THINK: 'THINK_STEP_BY_STEP',
+	TAKE_INPUT: 'TAKE_INPUT',
+	DO_NOT_HALLUCINATE: 'DO_NOT_HALLUCINATE',
+	REWARD_IF: 'REWARD_IF',
+	THEN: 'THEN',
+	PENALIZE: 'PENALIZE',
+	OUTPUT: 'OUTPUT'
+};
+
+// map keyword text -> token type
+const KEYWORDS = new Map([
+	['ACT_AS', TokenType.KEYWORD],
+	['THINK_STEP_BY_STEP', TokenType.KEYWORD],
+	['TAKE_INPUT', TokenType.KEYWORD],
+	['DO_NOT_HALLUCINATE', TokenType.KEYWORD],
+	['REWARD_IF', TokenType.KEYWORD],
+	['THEN', TokenType.KEYWORD],
+	['PENALIZE', TokenType.KEYWORD],
+	['OUTPUT', TokenType.KEYWORD]
 ]);
 
 export class Lexer{
