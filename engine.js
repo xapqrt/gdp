@@ -197,6 +197,9 @@ console.log('ast parser can handle act_as nodes now');
 // gaslighting error engine working perfectly lol
 console.log('gaslighting error engine working perfectly lol');
 
+// the evaluation loop is hallucinating scope ranges
+console.log('the evaluation loop is hallucinating scope ranges');
+
 
 
 
