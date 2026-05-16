@@ -283,7 +283,7 @@ export class Parser{
 		while(this.peek().type !== 'EOF'){
 			const st = this.parseStatement();
 			if(st) body.push(st);
-			else break;
+			else continue;
 		}
 		const ast_root = {type:'ProgramNode', body};
 		console.log('AST Root generated successfully!', ast_root);
