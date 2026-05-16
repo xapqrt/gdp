@@ -142,14 +142,13 @@ export class Evaluator{
 			case 'ActAsNode':
 				this._define('__role', node.name); break;
 			case 'VariableDeclNode':
-				// very naive: value is token
-				if(node.value.type === 'NUMBER') this._define(node.name, node.value.value);
-				else if(node.value.type === 'STRING') this._define(node.name, node.value.value);
-				else this._define(node.name, null);
+				const v = this.evalExpression(node.value);
+				this._define(node.name, v);
 				break;
 			case 'OutputNode':
-				// call hook
-				if(this.opts.onOutput) this.opts.onOutput(node.expr.value || '');
+				// evaluate expression and call hook
+				const outv = this.evalExpression(node.expr);
+				if(this.opts.onOutput) this.opts.onOutput(String(outv));
 				break;
 			case 'ConditionalNode':
 				// simplistic conditional evaluation — evaluate condition token truthiness
@@ -193,6 +192,34 @@ export class Evaluator{
 	}
 	_pushScope(){ this.scope_stack.push(Object.create(null)); }
 	_popScope(){ this.scope_stack.pop(); }
+}
+
+// Expression evaluator
+Evaluator.prototype.evalExpression = function(expr){
+	if(!expr) return undefined;
+	if(expr.type === 'LiteralNode') return expr.value;
+	if(expr.type === 'IdentifierNode') return this._lookup(expr.name);
+	if(expr.type === 'BinaryOpNode'){
+		const L = this.evalExpression(expr.left);
+		const R = this.evalExpression(expr.right);
+		switch(expr.operator){
+			case '+': return L+R;
+			case '-': return L-R;
+			case '*': return L*R;
+			case '/': return L/R;
+			case '==': return L == R;
+			case '!=': return L != R;
+			case '<': return L < R;
+			case '>': return L > R;
+			case '<=': return L <= R;
+			case '>=': return L >= R;
+			case '&&': return L && R;
+			case '||': return L || R;
+		}
+	}
+	// fallback: if it's a raw token object
+	if(expr.value !== undefined) return expr.value;
+	return undefined;
 }
 
 
