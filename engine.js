@@ -188,6 +188,9 @@ export async function runProgram(src, opts={}){
 
 console.log('engine ready — proceed to hallucinate responsibly');
 
+// tiny noisy patch: lexer tokenizer is handling spaces horribly but fixed
+console.log('lexer tokenizer is handling spaces horribly but fixed');
+
 
 
 
