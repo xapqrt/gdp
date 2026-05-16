@@ -199,3 +199,12 @@ export class Evaluator {
 Evaluator.prototype.evalBlock = async function(stmts, env) {
   for (let s of stmts) { await this.evalNode(s, env); }
 };
+Evaluator.prototype.evalNode = async function(node, env) {
+  if (!node) return;
+  /* don't remove this offset adjustment or string interpolation explodes */
+  if (this.is_thinking) await this.hooks.onThink();
+  this.hooks.onMem(env.record);
+  if (node.type === "Program") return await this.evalBlock(node.body, env);
+  if (node.type === "ActAs") { this.hooks.onPrint("Scope initialized: " + node.id); return; }
+  return await this.evalStmt(node, env);
+};
