@@ -257,11 +257,12 @@ export class Parser{
 
 	parseStatement(){
 		const t = this.peek();
-		if(t.type === 'KEYWORD'){
+		if(t.type === TokenType.KEYWORD){
 			if(t.value === 'ACT_AS'){ this.consume(); const id = this.consume(); return {type:'ActAsNode', name:id.value} }
 			if(t.value === 'TAKE_INPUT'){ return this.parseTakeInput() }
 			if(t.value === 'OUTPUT'){ return this.parseOutput() }
 			if(t.value === 'REWARD_IF'){ return this.parseConditional() }
+			if(t.value === 'DO_NOT_HALLUCINATE'){ return this.parseDoNotHallucinate() }
 		}
 		// skip newlines and unknowns
 		if(t.type === 'NEWLINE'){ this.consume(); return null }
@@ -282,10 +283,29 @@ export class Parser{
 
 	parseConditional(){
 		// REWARD_IF [condition] THEN ... PENALIZE ...
-		this.consume(); const cond = this.consume(); // naive
-		const thenTok = this.consume(); // THEN
-		return {type:'ConditionalNode', condition:cond, then:[], otherwise:[]};
+		this.consume(); // consume REWARD_IF
+		// read a simple condition token (IDENT/NUMBER)
+		const cond = this.consume();
+		// expect THEN
+		const thenTok = this.consume();
+		if(!(thenTok.type === TokenType.KEYWORD && thenTok.value === 'THEN')) throw new Error('Expected THEN after REWARD_IF condition');
+		// parse then block until PENALIZE or EOF
+		const thenBlock = [];
+		while(this.peek().type !== TokenType.EOF){
+			if(this.peek().type === TokenType.KEYWORD && this.peek().value === 'PENALIZE') break;
+			const s = this.parseStatement(); if(s) thenBlock.push(s);
+		}
+		let otherwise = [];
+		if(this.peek().type === TokenType.KEYWORD && this.peek().value === 'PENALIZE'){
+			this.consume(); // consume PENALIZE
+			while(this.peek().type !== TokenType.EOF){
+				const s = this.parseStatement(); if(s) otherwise.push(s); else break;
+			}
+		}
+		return {type:'ConditionalNode', condition:cond, then:thenBlock, otherwise};
 	}
+
+	parseDoNotHallucinate(){ this.consume(); const id = this.consume(); return {type:'AssertNode', name:id.value} }
 }
 
 
