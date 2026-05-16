@@ -372,10 +372,9 @@ export class Parser{
 			let right = this.parseBinary(prec+1);
 			left = {type:'BinaryOpNode', operator:op, left, right};
 		}
-		return left;
-	}
-	}
-}
+			return left;
+			}
+		}
 
 console.log('parser: TAKE_INPUT and DO_NOT_HALLUCINATE nodes supported — somewhat')
 
