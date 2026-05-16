@@ -6,6 +6,7 @@ const pauseBtn = document.getElementById('pauseBtn');
 const resetBtn = document.getElementById('resetBtn');
 const saveBtn = document.getElementById('saveBtn');
 const loadBtn = document.getElementById('loadBtn');
+const samples = document.getElementById('samples');
 const editor = document.getElementById('editor');
 const consoleOut = document.getElementById('consoleOut');
 const visualBrain = document.getElementById('visualBrain');
@@ -36,6 +37,12 @@ pauseBtn.addEventListener('click', ()=>{ controller.paused = !controller.paused;
 resetBtn.addEventListener('click', ()=>{ controller.abort = true; appendConsole('-- reset requested --'); });
 saveBtn.addEventListener('click', ()=>{ localStorage.setItem('prompt_editor_snippet', editor.value); appendConsole('-- saved snippet to localStorage --'); });
 loadBtn.addEventListener('click', ()=>{ const v = localStorage.getItem('prompt_editor_snippet'); if(v) editor.value = v; appendConsole('-- loaded snippet --'); });
+
+samples.addEventListener('change', ()=>{
+	const v = samples.value;
+	if(v === 'demo1') editor.value = `ACT_AS Demo\nTAKE_INPUT a = 5\nTAKE_INPUT b = 7\nOUTPUT "sum is:"\nOUTPUT a + b\n`;
+	if(v === 'demo2') editor.value = `ACT_AS Checker\nTAKE_INPUT x = 0\nREWARD_IF x == 0 THEN\n  OUTPUT "x is zero"\nPENALIZE\n  OUTPUT "x is not zero"\nDO_NOT_HALLUCINATE x\n`;
+});
 
 runBtn.addEventListener('click', async ()=>{
 	consoleOut.innerHTML = '';
