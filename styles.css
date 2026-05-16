@@ -20,6 +20,10 @@ body{background:linear-gradient(180deg,#05060a 0%,#0b0f12 100%);color:#e6eef8}
 .var-row.active{background:linear-gradient(90deg,rgba(0,255,150,0.03),rgba(0,255,150,0.01));outline:1px solid rgba(0,255,150,0.06)}
 .var-row b{color:var(--accent)}
 
+/* tiny animation polish */
+.console div{transition:background 120ms, transform 120ms}
+.console div:hover{transform:translateX(2px)}
+
 /* the evaluation loop is hallucinating scope ranges */
 
 
