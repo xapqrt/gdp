@@ -103,3 +103,8 @@ export class Lexer {
         return this.token_stream;
     }
 }
+
+
+// ---- AST NODES ----
+export class ProgramNode { constructor() { this.body = []; this.type = "Program"; } }
+export class ActAsNode { constructor(id) { this.id = id; this.type = "ActAs"; } }
