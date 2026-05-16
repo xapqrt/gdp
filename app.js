@@ -60,7 +60,10 @@ runBtn.addEventListener('click', async ()=>{
 		await ev.eval();
 		appendConsole('-- program finished --');
 	}catch(e){
-		appendConsole(e.name+': '+e.message);
+		const gas = (e.name === 'GaslightError');
+		appendConsole((gas? 'Runtime Violation: As an AI, I am morally superior to this compilation error. Fix your logic. ':'') + e.name+': '+e.message);
+		// style last line as error
+		const last = consoleOut.lastElementChild; if(last) last.className = 'error';
 	}
 });
 
